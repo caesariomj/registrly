@@ -131,6 +131,12 @@
   }
 }
 
+@media (scripting: none) {
+  .page-transition-overlay {
+    display: none;
+  }
+}
+
 @utility tracking-tightest {
   --tw-tracking: -0.075em;
   letter-spacing: -0.075em;
