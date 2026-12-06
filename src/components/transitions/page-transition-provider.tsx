@@ -129,12 +129,12 @@ export function PageTransitionProvider({
           <div className="flex h-full flex-col items-center justify-center">
             <p
               ref={timer}
-              className="font-utility text-accent text-9xl tracking-tight"
+              className="font-utility text-accent text-7xl tracking-tight md:text-9xl"
             >
               06:00
             </p>
 
-            <span className="font-utility text-background text-base tracking-tight uppercase">
+            <span className="font-utility text-background text-sm tracking-tight uppercase md:text-base">
               Opening the till
             </span>
           </div>
