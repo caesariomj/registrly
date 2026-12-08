@@ -24,6 +24,7 @@ export function PageTransitionProvider({
   const timer = useRef<HTMLParagraphElement>(null);
 
   const [isInitialLoad, setIsInitialLoad] = useState(true);
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   useGSAP(
     () => {
@@ -87,6 +88,7 @@ export function PageTransitionProvider({
           return;
         }
 
+        setIsTransitioning(true);
         gsap.set(element, { autoAlpha: 1 });
 
         const animation = gsap.to(element, {
@@ -112,6 +114,7 @@ export function PageTransitionProvider({
           ease: "power3.inOut",
           onComplete: () => {
             gsap.set(element, { autoAlpha: 0 });
+            setIsTransitioning(false);
             next();
           },
         });
@@ -123,20 +126,30 @@ export function PageTransitionProvider({
 
       <div
         ref={overlay}
-        className="bg-foreground page-transition-overlay pointer-events-none fixed inset-0 z-9999 motion-reduce:hidden"
+        className="bg-foreground page-transition-overlay pointer-events-none fixed inset-0 z-9999 w-screen motion-reduce:hidden"
       >
-        {isInitialLoad && (
+        {(isInitialLoad || isTransitioning) && (
           <div className="flex h-full flex-col items-center justify-center">
-            <p
-              ref={timer}
-              className="font-utility text-accent text-7xl tracking-tight md:text-9xl"
-            >
-              06:00
-            </p>
-
-            <span className="font-utility text-background text-sm tracking-tight uppercase md:text-base">
-              Opening the till
-            </span>
+            {isInitialLoad ? (
+              <>
+                <p
+                  ref={timer}
+                  className="font-utility text-accent text-7xl tracking-tight md:text-9xl"
+                >
+                  06:00
+                </p>
+                <span className="font-utility text-background text-sm tracking-tight uppercase md:text-base">
+                  Opening the till
+                </span>
+              </>
+            ) : (
+              <p
+                role="status"
+                className="animate-pulse-horizontal from-background via-primary to-background font-accent bg-linear-to-r bg-size-[200%_100%] bg-clip-text text-3xl tracking-tight text-transparent md:text-6xl"
+              >
+                Loading…
+              </p>
+            )}
           </div>
         )}
       </div>
