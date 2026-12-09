@@ -6,22 +6,20 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { TransitionRouter } from "next-transition-router";
 
+import { ClockReveal } from "./clock-reveal";
+import { REDUCED_MOTION_QUERY, prefersReducedMotion } from "./reduced-motion";
+
 type PageTransitionProviderProps = {
   children: ReactNode;
 };
 
 const TRANSITION_DURATION = 0.5;
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-function prefersReducedMotion() {
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
-}
+const INTRO_DURATION = 1.5;
 
 export function PageTransitionProvider({
   children,
 }: PageTransitionProviderProps) {
   const overlay = useRef<HTMLDivElement>(null);
-  const timer = useRef<HTMLParagraphElement>(null);
 
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -41,38 +39,22 @@ export function PageTransitionProvider({
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const clockElement = timer.current;
-
-        if (!clockElement) return;
-
-        const clock = { minutes: 0 };
-        let lastLabel = "";
-
-        const tl = gsap.timeline({
+        const timeline = gsap.timeline({
           onComplete: () => {
             setIsInitialLoad(false);
             gsap.set(element, { autoAlpha: 0 });
           },
         });
 
-        tl.to(clock, {
-          minutes: 45,
-          duration: 1.5,
-          ease: "power4.inOut",
-          onUpdate: () => {
-            const label = `06:${String(Math.round(clock.minutes)).padStart(2, "0")}`;
-
-            if (label === lastLabel) return;
-
-            lastLabel = label;
-            clockElement.textContent = label;
-          },
-        }).to(element, {
+        timeline.to(element, {
           yPercent: -100,
           duration: 0.8,
+          delay: INTRO_DURATION,
           ease: "power3.inOut",
         });
       });
+
+      return () => mm.revert();
     },
     { dependencies: [isInitialLoad] },
   );
@@ -132,12 +114,13 @@ export function PageTransitionProvider({
           <div className="flex h-full flex-col items-center justify-center">
             {isInitialLoad ? (
               <>
-                <p
-                  ref={timer}
+                <ClockReveal
+                  time="06:45"
+                  duration={INTRO_DURATION}
+                  revealOnScroll={false}
                   className="font-utility text-accent text-7xl tracking-tight md:text-9xl"
-                >
-                  06:00
-                </p>
+                />
+
                 <span className="font-utility text-background text-sm tracking-tight uppercase md:text-base">
                   Opening the till
                 </span>
