@@ -3,25 +3,26 @@ import { type VariantProps, cva } from "class-variance-authority";
 import { cn } from "cn";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-2xl border-2 border-transparent bg-clip-padding text-base md:text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button relative isolate overflow-hidden inline-flex shrink-0 items-center justify-center rounded-2xl border-2 border-transparent bg-clip-padding text-base md:text-sm font-medium whitespace-nowrap transition-all duration-300 ease-out outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:-translate-y-full before:transition-transform before:duration-300 before:ease-out hover:before:translate-y-0 aria-expanded:before:translate-y-0 active:before:translate-y-0 motion-reduce:transition-none motion-reduce:before:transition-none",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        default:
+          "bg-primary text-primary-foreground before:bg-foreground hover:text-background aria-expanded:text-background active:text-background",
         accent:
-          "bg-accent text-foreground hover:bg-accent/80 active:bg-accent/70 aria-expanded:bg-accent/80",
+          "bg-accent text-accent-foreground before:bg-accent-foreground hover:text-accent aria-expanded:text-accent active:text-accent",
         inverse:
-          "bg-foreground text-background hover:bg-foreground/85 active:bg-foreground/80 aria-expanded:bg-foreground/85 focus-visible:border-background focus-visible:ring-foreground/50",
+          "bg-foreground text-background before:bg-accent hover:text-accent-foreground aria-expanded:text-accent-foreground active:text-accent-foreground focus-visible:border-background focus-visible:ring-foreground/50",
         outline:
-          "border-foreground bg-transparent hover:bg-foreground/10 hover:text-foreground aria-expanded:bg-foreground/10 aria-expanded:text-foreground dark:bg-transparent dark:hover:bg-input/30",
+          "border-foreground bg-transparent text-foreground before:bg-foreground hover:text-background aria-expanded:text-background active:text-background dark:bg-transparent",
         "outline-inverse":
-          "border-background bg-transparent hover:bg-background/10 hover:text-background aria-expanded:bg-background/10 aria-expanded:text-background dark:bg-transparent dark:hover:bg-input/30",
+          "border-background bg-transparent text-background before:bg-background hover:text-foreground aria-expanded:text-foreground active:text-foreground dark:bg-transparent",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "bg-secondary text-secondary-foreground before:bg-secondary-foreground hover:text-secondary aria-expanded:text-secondary active:text-secondary",
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+          "bg-destructive/10 text-destructive before:bg-destructive hover:text-background aria-expanded:text-background active:text-background focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
