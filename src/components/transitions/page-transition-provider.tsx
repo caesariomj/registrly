@@ -128,7 +128,7 @@ export function PageTransitionProvider({
             ) : (
               <p
                 role="status"
-                className="animate-pulse-horizontal from-background via-primary to-background font-accent bg-linear-to-r bg-size-[200%_100%] bg-clip-text text-3xl tracking-tight text-transparent md:text-6xl"
+                className="animate-pulse-horizontal from-background via-primary to-background font-accent bg-linear-to-r bg-size-[200%_100%] bg-clip-text p-4 text-3xl tracking-tight text-transparent md:text-6xl"
               >
                 Loading…
               </p>
