@@ -189,6 +189,36 @@
 }
 
 /* ========================================
+   Components
+   ======================================== */
+
+@layer components {
+  .link-slide {
+    position: relative;
+    z-index: 10;
+    display: inline-block;
+    overflow: hidden;
+    padding: 0.75rem 0.5rem;
+    transition: color 200ms ease-out;
+  }
+
+  .link-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    background-color: var(--accent);
+    transform: translateX(calc(-100% - 1rem));
+    transition: transform 200ms ease-out;
+  }
+
+  .link-slide:hover::before,
+  .link-slide:focus-visible::before {
+    transform: translateX(0);
+  }
+}
+
+/* ========================================
    Custom Utilities
    ======================================== */
 
