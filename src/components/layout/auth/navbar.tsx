@@ -6,7 +6,7 @@ import { type VariantProps } from "class-variance-authority";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-import { Logo } from "../logo";
+import { Logo } from "../../brand/logo";
 
 type NavbarProps = Omit<ComponentProps<"header">, "children"> & {
   cta?: {
