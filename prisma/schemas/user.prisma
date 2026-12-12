@@ -3,6 +3,7 @@ model User {
   name              String
   email             String
   emailVerified     Boolean       @map("email_verified") @default(false)
+  image             String?
   createdAt         DateTime      @map("created_at") @default(now())
   updatedAt         DateTime      @map("updated_at") @updatedAt
 
