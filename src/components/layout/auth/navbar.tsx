@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { type VariantProps } from "class-variance-authority";
 
+import { FadeUpReveal } from "@/components/transitions/fade-up-reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -28,50 +29,51 @@ export function AuthNavbar({ className, cta, logo, ...props }: NavbarProps) {
     logo ?? {};
 
   return (
-    <header
-      className={cn(
-        "flex flex-col items-start justify-between gap-4 px-5 pt-6 pb-6 md:flex-row md:items-center md:gap-8 md:px-32 md:pt-16 md:pb-8",
-        className,
-      )}
-      {...props}
-    >
-      <Link
-        href="/"
-        className={cn(
-          "focus-visible:outline-2 focus-visible:outline-offset-4",
-          logoLinkClassName,
-        )}
-      >
-        <Logo
-          className={cn(
-            "transition-[color] duration-200 ease-out",
-            logoClassName,
-          )}
-        />
-      </Link>
-
-      {cta && (
-        <p
-          className={cn(
-            "text-sm font-medium tracking-tight",
-            cta.promptClassName,
-          )}
+    <header className={className} {...props}>
+      <FadeUpReveal>
+        <nav
+          aria-label="Main navigation"
+          className="flex flex-col items-start justify-between gap-4 px-5 pt-6 pb-6 md:flex-row md:items-center md:gap-8 md:px-32 md:pt-16 md:pb-8"
         >
-          {cta.prompt}
           <Link
-            href={cta.href}
+            href="/"
             className={cn(
-              buttonVariants({
-                variant: cta.variant ?? "default",
-              }),
-              "focus-visible:ring-foreground ms-4 h-10 gap-1.5 px-4 font-semibold md:ms-8 md:h-12 md:gap-2 md:px-5",
-              cta.className,
+              "focus-visible:outline-2 focus-visible:outline-offset-4",
+              logoLinkClassName,
             )}
           >
-            {cta.label}
+            <Logo
+              className={cn(
+                "transition-[color] duration-200 ease-out",
+                logoClassName,
+              )}
+            />
           </Link>
-        </p>
-      )}
+
+          {cta && (
+            <p
+              className={cn(
+                "ms-auto text-sm font-medium tracking-tight",
+                cta.promptClassName,
+              )}
+            >
+              {cta.prompt}
+              <Link
+                href={cta.href}
+                className={cn(
+                  buttonVariants({
+                    variant: cta.variant ?? "default",
+                  }),
+                  "focus-visible:ring-foreground ms-4 h-10 gap-1.5 px-4 font-semibold md:ms-8 md:h-12 md:gap-2 md:px-5",
+                  cta.className,
+                )}
+              >
+                {cta.label}
+              </Link>
+            </p>
+          )}
+        </nav>
+      </FadeUpReveal>
     </header>
   );
 }
