@@ -71,6 +71,15 @@ const fieldVariants = cva(
   },
 );
 
+type IndicatorProps = {
+  className?: string;
+};
+
+type FieldLabelProps = React.ComponentProps<typeof Label> & {
+  required?: true | IndicatorProps;
+  optional?: true | IndicatorProps;
+};
+
 function Field({
   className,
   orientation = "vertical",
@@ -101,9 +110,12 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function FieldLabel({
+  children,
   className,
+  optional,
+  required,
   ...props
-}: React.ComponentProps<typeof Label>) {
+}: FieldLabelProps) {
   return (
     <Label
       data-slot="field-label"
@@ -113,7 +125,33 @@ function FieldLabel({
         className,
       )}
       {...props}
-    />
+    >
+      {children}
+
+      {required && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "text-destructive",
+            typeof required === "object" && required.className,
+          )}
+        >
+          *
+        </span>
+      )}
+
+      {optional && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "text-foreground/80 dark:text-background/80 text-xs tracking-tighter",
+            typeof optional === "object" && optional.className,
+          )}
+        >
+          (optional)
+        </span>
+      )}
+    </Label>
   );
 }
 
