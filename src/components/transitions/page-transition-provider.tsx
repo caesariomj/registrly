@@ -1,14 +1,14 @@
 "use client";
 
-import { type ReactNode, useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
 import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import { TransitionRouter } from "next-transition-router";
+import { useGSAP } from "@gsap/react";
 
 import { ClockReveal } from "./clock-reveal";
 import { PageTransitionContext } from "./page-transition-context";
-import { REDUCED_MOTION_QUERY, prefersReducedMotion } from "./reduced-motion";
+import { prefersReducedMotion, REDUCED_MOTION_QUERY } from "./reduced-motion";
 import {
   INTRO_HOLD_DURATION,
   INTRO_SLIDE_DURATION,

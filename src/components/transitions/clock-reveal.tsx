@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 
 import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 
 import { REDUCED_MOTION_QUERY } from "./reduced-motion";
 
