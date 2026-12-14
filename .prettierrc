@@ -1,3 +1,23 @@
 {
-  "plugins": ["prettier-plugin-tailwindcss"]
+  "plugins":
+    ["@ianvs/prettier-plugin-sort-imports", "prettier-plugin-tailwindcss"],
+  "importOrder":
+    [
+      "<BUILTIN_MODULES>",
+      "",
+      "^react$",
+      "^react/(.*)$",
+      "^react-dom$",
+      "^react-dom/(.*)$",
+      "^next$",
+      "^next/(.*)$",
+      "",
+      "^(?!@)[a-zA-Z0-9-]+(?:/.*)?$",
+      "<THIRD_PARTY_MODULES>",
+      "",
+      "^@/(.*)$",
+      "",
+      "^[./]"
+    ],
+  "importOrderTypeScriptVersion": "5.0.0"
 }
