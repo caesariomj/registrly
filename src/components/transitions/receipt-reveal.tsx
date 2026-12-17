@@ -38,25 +38,31 @@ export function ReceiptReveal({
 
       if (!element) return;
 
-      gsap.fromTo(
-        element,
-        {
-          clipPath: "inset(0 0 100% 0)",
-        },
-        {
-          clipPath: "inset(0 0 0% 0)",
-          duration,
-          delay: animationDelay,
-          ease: "none",
-          scrollTrigger: revealOnScroll
-            ? {
-                trigger: element,
-                start: "top 85%",
-                once: true,
-              }
-            : undefined,
-        },
-      );
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          element,
+          {
+            clipPath: "inset(0 0 100% 0)",
+          },
+          {
+            clipPath: "inset(0 0 0% 0)",
+            duration,
+            delay: animationDelay,
+            ease: "none",
+            scrollTrigger: revealOnScroll
+              ? {
+                  trigger: element,
+                  start: "top 85%",
+                  once: true,
+                }
+              : undefined,
+          },
+        );
+      });
+
+      return () => mm.revert();
     },
     {
       scope: containerRef,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -26,6 +26,10 @@ function parseTime(value: string) {
   };
 }
 
+function formatTime(hours: number, minutes: number) {
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+}
+
 export function ClockReveal({
   time,
   duration,
@@ -34,18 +38,18 @@ export function ClockReveal({
 }: ClockRevealProps) {
   const element = useRef<HTMLTimeElement>(null);
 
-  const [animatedHours, setAnimatedHours] = useState(0);
-  const [minutes, setMinutes] = useState(0);
-
   const { hours, minutes: targetMinutes } = parseTime(time);
 
   useGSAP(
     () => {
+      const timeElement = element.current;
+
+      if (!timeElement) return;
+
       const mm = gsap.matchMedia();
 
       mm.add(REDUCED_MOTION_QUERY, () => {
-        setAnimatedHours(hours);
-        setMinutes(targetMinutes);
+        timeElement.textContent = formatTime(hours, targetMinutes);
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -60,12 +64,14 @@ export function ClockReveal({
           duration,
           ease: "power3.inOut",
           onUpdate: () => {
-            setAnimatedHours(Math.round(counter.hours));
-            setMinutes(Math.round(counter.minutes));
+            timeElement.textContent = formatTime(
+              Math.round(counter.hours),
+              Math.round(counter.minutes),
+            );
           },
           scrollTrigger: revealOnScroll
             ? {
-                trigger: element.current,
+                trigger: timeElement,
                 start: "top 85%",
                 once: true,
               }
@@ -81,11 +87,11 @@ export function ClockReveal({
     },
   );
 
-  const dateTime = `${String(hours).padStart(2, "0")}:${String(targetMinutes).padStart(2, "0")}`;
+  const dateTime = formatTime(hours, targetMinutes);
 
   return (
     <time ref={element} dateTime={dateTime} className={className}>
-      {`${String(animatedHours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`}
+      {formatTime(0, 0)}
     </time>
   );
 }

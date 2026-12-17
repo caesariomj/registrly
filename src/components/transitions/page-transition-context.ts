@@ -6,7 +6,6 @@ import { INTRO_TOTAL_DURATION, TRANSITION_DURATION } from "./timings";
 
 type PageTransitionContextValue = {
   isInitialLoad: boolean;
-  isTransitioning: boolean;
 };
 
 export const PageTransitionContext =

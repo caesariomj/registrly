@@ -27,7 +27,6 @@ export function PageTransitionProvider({
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  // The intro plays once per session, so this effect runs on mount only.
   useGSAP(() => {
     const element = overlay.current;
 
@@ -59,7 +58,7 @@ export function PageTransitionProvider({
   });
 
   return (
-    <PageTransitionContext.Provider value={{ isInitialLoad, isTransitioning }}>
+    <PageTransitionContext.Provider value={{ isInitialLoad }}>
       <TransitionRouter
         auto
         leave={(next) => {
@@ -103,6 +102,7 @@ export function PageTransitionProvider({
 
           return () => {
             animation.kill();
+            gsap.set(element, { autoAlpha: 0, yPercent: -100 });
             setIsTransitioning(false);
           };
         }}

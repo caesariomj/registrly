@@ -6,8 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-import { cn } from "@/lib/utils";
-
 import { useRevealBaseDelay } from "./page-transition-context";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -40,20 +38,26 @@ export function FadeUpReveal({
 
       if (!element) return;
 
-      gsap.from(element, {
-        autoAlpha: 0,
-        y,
-        duration,
-        delay: animationDelay,
-        ease: "power3.out",
-        scrollTrigger: revealOnScroll
-          ? {
-              trigger: element,
-              start: "top 85%",
-              once: true,
-            }
-          : undefined,
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(element, {
+          autoAlpha: 0,
+          y,
+          duration,
+          delay: animationDelay,
+          ease: "power3.out",
+          scrollTrigger: revealOnScroll
+            ? {
+                trigger: element,
+                start: "top 85%",
+                once: true,
+              }
+            : undefined,
+        });
       });
+
+      return () => mm.revert();
     },
     {
       scope: containerRef,
@@ -63,7 +67,7 @@ export function FadeUpReveal({
   );
 
   return (
-    <div ref={containerRef} className={cn(className)} {...props}>
+    <div ref={containerRef} className={className} {...props}>
       {children}
     </div>
   );
