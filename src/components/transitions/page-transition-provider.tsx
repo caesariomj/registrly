@@ -102,8 +102,6 @@ export function PageTransitionProvider({
 
           return () => {
             animation.kill();
-            gsap.set(element, { autoAlpha: 0, yPercent: -100 });
-            setIsTransitioning(false);
           };
         }}
       >
