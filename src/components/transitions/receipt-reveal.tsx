@@ -51,6 +51,7 @@ export function ReceiptReveal({
             duration,
             delay: animationDelay,
             ease: "none",
+            clearProps: "clipPath",
             scrollTrigger: revealOnScroll
               ? {
                   trigger: element,
