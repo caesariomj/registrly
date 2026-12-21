@@ -3,19 +3,21 @@
 import { useRef, type ComponentProps } from "react";
 
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
 import { cn } from "@/lib/utils";
 
 import { useRevealBaseDelay } from "./page-transition-context";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type TextHighlightRevealProps = ComponentProps<"span"> & {
   highlightClassName?: string;
   textClassName?: string;
   delay?: number;
   highlightDuration?: number;
+  revealOnScroll?: boolean;
   textDuration?: number;
   y?: number;
 };
@@ -27,6 +29,7 @@ export function TextHighlightReveal({
   textClassName,
   delay = 0,
   highlightDuration = 0.6,
+  revealOnScroll = false,
   textDuration = 0.6,
   y = 12,
   ...props
@@ -37,20 +40,28 @@ export function TextHighlightReveal({
 
   const baseDelay = useRevealBaseDelay();
 
-  const animationDelay = baseDelay + delay;
+  const animationDelay = revealOnScroll ? delay : baseDelay + delay;
 
   useGSAP(
     () => {
+      const container = containerRef.current;
       const highlight = highlightRef.current;
       const text = textRef.current;
 
-      if (!highlight || !text) return;
+      if (!container || !highlight || !text) return;
 
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const timeline = gsap.timeline({
           delay: animationDelay,
+          scrollTrigger: revealOnScroll
+            ? {
+                trigger: container,
+                start: "top 85%",
+                once: true,
+              }
+            : undefined,
         });
 
         timeline
@@ -82,7 +93,13 @@ export function TextHighlightReveal({
     },
     {
       scope: containerRef,
-      dependencies: [animationDelay, highlightDuration, textDuration, y],
+      dependencies: [
+        animationDelay,
+        highlightDuration,
+        revealOnScroll,
+        textDuration,
+        y,
+      ],
       revertOnUpdate: true,
     },
   );

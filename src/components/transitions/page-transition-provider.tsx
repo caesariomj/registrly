@@ -111,31 +111,35 @@ export function PageTransitionProvider({
           ref={overlay}
           className="bg-foreground page-transition-overlay pointer-events-none fixed inset-0 z-9999 w-screen motion-reduce:hidden"
         >
-          {(isInitialLoad || isTransitioning) && (
-            <div className="flex h-full flex-col items-center justify-center">
-              {isInitialLoad ? (
-                <>
-                  <ClockReveal
-                    time="06:45"
-                    duration={INTRO_HOLD_DURATION}
-                    revealOnScroll={false}
-                    className="font-utility text-accent text-7xl tracking-tight md:text-9xl"
-                  />
+          <PageTransitionContext.Provider
+            value={{ isInitialLoad, baseDelayOverride: 0 }}
+          >
+            {(isInitialLoad || isTransitioning) && (
+              <div className="flex h-full flex-col items-center justify-center">
+                {isInitialLoad ? (
+                  <>
+                    <ClockReveal
+                      time="06:45"
+                      duration={INTRO_HOLD_DURATION}
+                      revealOnScroll={false}
+                      className="font-utility text-accent text-7xl tracking-tight md:text-9xl"
+                    />
 
-                  <span className="font-utility text-background text-sm tracking-tight uppercase md:text-base">
-                    Opening the till
-                  </span>
-                </>
-              ) : (
-                <p
-                  role="status"
-                  className="animate-pulse-horizontal from-background via-primary to-background font-accent bg-linear-to-r bg-size-[200%_100%] bg-clip-text p-4 text-3xl tracking-tight text-transparent md:text-6xl"
-                >
-                  Loading…
-                </p>
-              )}
-            </div>
-          )}
+                    <span className="font-utility text-background text-sm tracking-tight uppercase md:text-base">
+                      Opening the till
+                    </span>
+                  </>
+                ) : (
+                  <p
+                    role="status"
+                    className="animate-pulse-horizontal from-background via-primary to-background font-accent bg-linear-to-r bg-size-[200%_100%] bg-clip-text p-4 text-3xl tracking-tight text-transparent md:text-6xl"
+                  >
+                    Loading…
+                  </p>
+                )}
+              </div>
+            )}
+          </PageTransitionContext.Provider>
         </div>
       </TransitionRouter>
     </PageTransitionContext.Provider>

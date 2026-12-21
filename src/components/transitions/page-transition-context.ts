@@ -6,6 +6,7 @@ import { INTRO_TOTAL_DURATION, TRANSITION_DURATION } from "./timings";
 
 type PageTransitionContextValue = {
   isInitialLoad: boolean;
+  baseDelayOverride?: number;
 };
 
 export const PageTransitionContext =
@@ -24,9 +25,11 @@ export function usePageTransition() {
 }
 
 export function useRevealBaseDelay() {
-  const { isInitialLoad } = usePageTransition();
+  const { isInitialLoad, baseDelayOverride } = usePageTransition();
 
   const [mountedDuringIntro] = useState(isInitialLoad);
+
+  if (baseDelayOverride !== undefined) return baseDelayOverride;
 
   return mountedDuringIntro ? INTRO_TOTAL_DURATION : TRANSITION_DURATION;
 }

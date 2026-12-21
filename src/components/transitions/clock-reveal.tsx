@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
+import { useRevealBaseDelay } from "./page-transition-context";
 import { REDUCED_MOTION_QUERY } from "./reduced-motion";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -13,6 +14,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 type ClockRevealProps = {
   time: string;
   duration: number;
+  delay?: number;
   revealOnScroll?: boolean;
   className?: string;
 };
@@ -33,12 +35,17 @@ function formatTime(hours: number, minutes: number) {
 export function ClockReveal({
   time,
   duration,
-  revealOnScroll = true,
+  delay = 0,
+  revealOnScroll = false,
   className,
 }: ClockRevealProps) {
   const element = useRef<HTMLTimeElement>(null);
 
   const { hours, minutes: targetMinutes } = parseTime(time);
+
+  const baseDelay = useRevealBaseDelay();
+
+  const animationDelay = revealOnScroll ? delay : baseDelay + delay;
 
   useGSAP(
     () => {
@@ -62,6 +69,7 @@ export function ClockReveal({
           hours,
           minutes: targetMinutes,
           duration,
+          delay: animationDelay,
           ease: "power3.inOut",
           onUpdate: () => {
             timeElement.textContent = formatTime(
@@ -82,7 +90,13 @@ export function ClockReveal({
       return () => mm.revert();
     },
     {
-      dependencies: [hours, targetMinutes, duration, revealOnScroll],
+      dependencies: [
+        animationDelay,
+        duration,
+        hours,
+        revealOnScroll,
+        targetMinutes,
+      ],
       revertOnUpdate: true,
     },
   );

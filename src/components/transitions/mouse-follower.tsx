@@ -64,7 +64,6 @@ export function MouseFollower() {
         const handlePointerMove = (event: PointerEvent) => {
           if (event.pointerType !== "mouse") return;
 
-          // Jump to the cursor on the first move so the dot doesn't fly in from 0,0.
           if (!isPositioned) {
             isPositioned = true;
             gsap.set(follower, { x: event.clientX, y: event.clientY });

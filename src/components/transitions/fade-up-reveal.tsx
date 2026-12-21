@@ -13,6 +13,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 type FadeUpRevealProps = ComponentProps<"div"> & {
   duration?: number;
   delay?: number;
+  enabled?: boolean;
   revealOnScroll?: boolean;
   y?: number;
 };
@@ -22,6 +23,7 @@ export function FadeUpReveal({
   className,
   duration = 0.8,
   delay = 0,
+  enabled = true,
   revealOnScroll = false,
   y = 32,
   ...props
@@ -34,6 +36,8 @@ export function FadeUpReveal({
 
   useGSAP(
     () => {
+      if (!enabled) return;
+
       const element = containerRef.current;
 
       if (!element) return;
@@ -61,7 +65,7 @@ export function FadeUpReveal({
     },
     {
       scope: containerRef,
-      dependencies: [animationDelay, duration, revealOnScroll, y],
+      dependencies: [animationDelay, duration, enabled, revealOnScroll, y],
       revertOnUpdate: true,
     },
   );
