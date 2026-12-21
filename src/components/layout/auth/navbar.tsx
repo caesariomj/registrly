@@ -58,18 +58,25 @@ export function AuthNavbar({ className, cta, logo, ...props }: NavbarProps) {
               )}
             >
               {cta.prompt}
-              <Link
-                href={cta.href}
-                className={cn(
-                  buttonVariants({
-                    variant: cta.variant ?? "default",
-                  }),
-                  "focus-visible:ring-foreground ms-4 h-10 gap-1.5 px-4 font-semibold md:ms-8 md:h-12 md:gap-2 md:px-5",
-                  cta.className,
-                )}
+              <span
+                data-magnetic-button
+                data-magnetic-strength="20"
+                className="inline-flex"
               >
-                {cta.label}
-              </Link>
+                <Link
+                  href={cta.href}
+                  className={cn(
+                    buttonVariants({
+                      variant: cta.variant ?? "default",
+                    }),
+                    "focus-visible:ring-foreground ms-4 h-10 gap-1.5 px-4 font-semibold md:ms-8 md:h-12 md:gap-2 md:px-5",
+                    cta.className,
+                  )}
+                  data-magnetic-content
+                >
+                  {cta.label}
+                </Link>
+              </span>
             </p>
           )}
         </nav>
