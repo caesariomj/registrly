@@ -1,6 +1,8 @@
 import { z } from "zod";
 
-import { BUSINESS_TYPE_VALUES, PRICING_TIER_VALUES } from "./constants";
+import { PRICING_TIER_VALUES } from "@/features/pricing/constants";
+
+import { BUSINESS_TYPE_VALUES } from "./constants";
 
 const FULL_NAME_REGEX = /^\p{L}[\p{L}\p{M}\s.'’-]*[\p{L}\p{M}.]$/u;
 

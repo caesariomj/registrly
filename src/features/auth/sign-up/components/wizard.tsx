@@ -4,9 +4,10 @@ import { type ComponentProps } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 import { FadeUpReveal } from "@/components/transitions/fade-up-reveal";
+import { type PricingTier } from "@/features/pricing/constants";
 import { cn } from "@/lib/utils";
 
-import { type BusinessType, type PricingTier } from "../constants";
+import { type BusinessType } from "../constants";
 import type { SignUpStep } from "../types";
 import { AccountDetailsStep } from "./account-details-step";
 import { BusinessTypeStep } from "./business-type-step";

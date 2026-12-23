@@ -1,4 +1,6 @@
-import type { BusinessType, PricingTier } from "./constants";
+import { type PricingTier } from "@/features/pricing/constants";
+
+import type { BusinessType } from "./constants";
 
 export type BusinessTypeChoice = {
   title: string;
@@ -6,14 +8,6 @@ export type BusinessTypeChoice = {
   features: readonly string[];
   pricingCoverage: string;
   styles: { card: string; text: string; rule: string; radio: string };
-};
-
-export type PricingTierChoice = {
-  title: string;
-  description: string;
-  price?: string;
-  features: readonly string[];
-  styles: { card: string; radio: string; text: string; title: string };
 };
 
 export type SignUpDraft = {

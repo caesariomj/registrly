@@ -18,17 +18,17 @@ import {
   FieldTitle,
 } from "@/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { helpHref } from "@/lib/app";
-import { cn } from "@/lib/utils";
-
 import {
-  BUSINESS_TYPES,
   PRICING_TIER_VALUES,
   PRICING_TIERS,
   RECOMMENDED_PRICING_TIER,
-  type BusinessType,
   type PricingTier,
-} from "../constants";
+} from "@/features/pricing/constants";
+import { helpHref } from "@/lib/app";
+import { formatCurrency } from "@/lib/format";
+import { cn } from "@/lib/utils";
+
+import { BUSINESS_TYPES, type BusinessType } from "../constants";
 
 const CARD_REVEAL_DURATION = 2;
 
@@ -115,14 +115,16 @@ export function PricingTierStep({
                   <FieldDescription
                     className={cn(
                       "font-accent text-xl tracking-tight normal-case md:text-2xl",
-                      selectedTier.price ? "mb-2" : "mb-4 md:mb-8",
+                      selectedTier.priceCents !== undefined
+                        ? "mb-2"
+                        : "mb-4 md:mb-8",
                     )}
                   >
                     {selectedTier.description}
                   </FieldDescription>
-                  {selectedTier.price && (
+                  {selectedTier.priceCents !== undefined && (
                     <FieldDescription className="text-secondary mb-4 text-base font-medium tracking-tight md:mb-8 md:text-lg">
-                      {`[${selectedTier.price}/MO]`}
+                      {`[${formatCurrency(selectedTier.priceCents)}/MO]`}
                     </FieldDescription>
                   )}
                   <ul>
@@ -192,9 +194,9 @@ export function PricingTierStep({
                         >
                           {option.description}
                         </FieldDescription>
-                        {option.price && (
+                        {option.priceCents !== undefined && (
                           <FieldDescription className="text-accent absolute top-1/2 right-3.5 -translate-y-1/2 text-sm font-medium tracking-tight md:text-base">
-                            {`${option.price}/MO`}
+                            {`${formatCurrency(option.priceCents)}/MO`}
                           </FieldDescription>
                         )}
                       </FieldContent>

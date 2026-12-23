@@ -23,17 +23,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
+import { PRICING_TIERS, type PricingTier } from "@/features/pricing/constants";
 import { appName, privacyPolicyHref, termsOfServiceHref } from "@/lib/app";
+import { formatCurrency } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 import { GoogleSignInButton } from "../../components/google-sign-in-button";
 import { signUp, type FormState } from "../action";
-import {
-  BUSINESS_TYPES,
-  PRICING_TIERS,
-  type BusinessType,
-  type PricingTier,
-} from "../constants";
+import { BUSINESS_TYPES, type BusinessType } from "../constants";
 
 const initialState: FormState = {
   message: "",
@@ -111,7 +108,7 @@ export function AccountDetailsStep({
                   14-Day Trial
                 </p>
                 <p className="font-utility text-foreground text-xs font-medium tracking-tight uppercase md:text-sm">
-                  0.00
+                  {formatCurrency(0)}
                 </p>
               </div>
 
@@ -122,7 +119,7 @@ export function AccountDetailsStep({
                   Total Today
                 </p>
                 <p className="font-utility text-foreground text-base font-medium tracking-tight uppercase md:text-lg">
-                  0.00
+                  {formatCurrency(0)}
                 </p>
               </div>
             </Receipt>

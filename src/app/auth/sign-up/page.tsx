@@ -6,11 +6,13 @@ import { AuthNavbar } from "@/components/layout/auth/navbar";
 import { Wizard } from "@/features/auth/sign-up/components/wizard";
 import {
   BUSINESS_TYPE_VALUES,
-  PRICING_TIER_VALUES,
   type BusinessType,
-  type PricingTier,
 } from "@/features/auth/sign-up/constants";
 import type { SignUpStep } from "@/features/auth/sign-up/types";
+import {
+  PRICING_TIER_VALUES,
+  type PricingTier,
+} from "@/features/pricing/constants";
 import { cn } from "@/lib/utils";
 
 function firstValue(value?: string | string[]): string | undefined {
